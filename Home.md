@@ -30,7 +30,7 @@ Get ARIMA forward chaining prediction. Input indicator, p, d, q and duration par
 ``` 
 http://shinigami.ijs.si:8181/api/arima [POST] {"data":<list of count-date pairs>, "p":1, "d":0, "q":0, "duration":24}
 ```
-Example:
+* Example input data:
 ``` 
 {"data":[{"count":962.86,"date":"2013-03-31"},{"count":968.02,"date":"2013-04-30"},{"count":957.86,"date"
 :"2013-05-31"},{"count":878.27,"date":"2013-06-30"},{"count":919.41,"date":"2013-07-31"},{"count":945
@@ -47,7 +47,7 @@ Example:
 },{"count":956.33,"date":"2015-12-31"},{"count":909.43,"date":"2016-01-31"}],"p":1,"d":0,"q":0,"duration"
 :24}
 ```
-Output:
+* Output:
 ```
 {"input": [{"count": 962.86000000000001, "date": "2013-03-31", "i": 0}, {"count": 968.01999999999998
 , "date": "2013-04-30", "i": 1}, {"count": 957.86000000000001, "date": "2013-05-31", "i": 2}, {"count"
