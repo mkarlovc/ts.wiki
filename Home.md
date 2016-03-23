@@ -85,12 +85,13 @@ http://shinigami.ijs.si:8181/api/arima [POST] {"data":<list of count-date pairs>
 : 968.53840278333359, "date": "2016-01-31"}]}
 ```
 ## Nowcast
-Predict values using additional data. {"er": <list_of_date-count_pairs_list>, "model":<RF_or_SVM>, "d":<window_size>}.
+Predict values using additional data. {"er": list of date-count pairs list, "indicator": list of count-date pairs, "model":RF or SVM, "d":window_size}.
 ```
 [POST] http://shinigami.ijs.si:8181/api/nc
 ```
 * Example input:
-`{"model":"RF","er":[[{"count":0.006883791579474666,"date":"2013-12-31"},{"count":0.19454790779597475
+```
+{"model":"RF","er":[[{"count":0.006883791579474666,"date":"2013-12-31"},{"count":0.19454790779597475
 ,"date":"2014-01-31"},{"count":0.18595124788921297,"date":"2014-02-28"},{"count":0.36289377792500543
 ,"date":"2014-03-31"},{"count":0.06218843167513675,"date":"2014-04-30"},{"count":0,"date":"2014-05-31"
 },{"count":0.06928229201173153,"date":"2014-06-30"},{"count":0.007279690390970275,"date":"2014-07-31"
@@ -128,9 +129,11 @@ Predict values using additional data. {"er": <list_of_date-count_pairs_list>, "m
 :"2015-04-30"},{"count":1021.81,"date":"2015-05-31"},{"count":981.47,"date":"2015-06-30"},{"count":1031
 .47,"date":"2015-07-31"},{"count":1024.05,"date":"2015-08-31"},{"count":971.1,"date":"2015-09-30"},{"count"
 :983.14,"date":"2015-10-31"},{"count":974.4,"date":"2015-11-30"},{"count":956.33,"date":"2015-12-31"
-},{"count":909.43,"date":"2016-01-31"}],"d":"1"}`
+},{"count":909.43,"date":"2016-01-31"}],"d":"1"}
+```
 * Output:
-`{"validation": {"MSE": 1806.5141720000017, "RSS": 45162.854300000043, "NRMSD": 0.34213239790915573, "R2"
+```
+{"validation": {"MSE": 1806.5141720000017, "RSS": 45162.854300000043, "NRMSD": 0.34213239790915573, "R2"
 : -0.87853884951232408, "RMSE": 42.50310779225446}, "prediction": [{"count": 989.03999999999996, "date"
 : "2014-01-31"}, {"count": 990.61000000000001, "date": "2014-02-28"}, {"count": 1015.11, "date": "2014-03-31"
 }, {"count": 989.03999999999996, "date": "2014-04-30"}, {"count": 989.03999999999996, "date": "2014-05-31"
@@ -143,4 +146,5 @@ Predict values using additional data. {"er": <list_of_date-count_pairs_list>, "m
 : "2015-06-30"}, {"count": 1007.17, "date": "2015-07-31"}, {"count": 1009.24, "date": "2015-08-31"},
  {"count": 1033.6600000000001, "date": "2015-09-30"}, {"count": 991.39999999999998, "date": "2015-10-31"
 }, {"count": 1033.6600000000001, "date": "2015-11-30"}, {"count": 983.13999999999999, "date": "2015-12-31"
-}, {"count": 1022.75, "date": "2016-01-31"}]}`
+}, {"count": 1022.75, "date": "2016-01-31"}]}
+```
