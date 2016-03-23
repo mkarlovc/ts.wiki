@@ -28,7 +28,7 @@ Get array of count-date pairs for indicator from Quandl, based on Quandl code.
 
 Get ARIMA forward chaining prediction. Input indicator, p, d, q and duration parameters.
 ``` 
-http://shinigami.ijs.si:8181/api/arima [POST] {"data":<list of count-date pairs>, "p":1, "d":0, "q":0, "duration":24}
+[POST] http://shinigami.ijs.si:8181/api/arima {"data":<list of count-date pairs>, "p":1, "d":0, "q":0, "duration":24}
 ```
 * Example input data:
 ``` 
