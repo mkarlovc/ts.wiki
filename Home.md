@@ -1,7 +1,7 @@
 ## Get indicator
 Get array of count-date pairs for indicator from Quandl, based on Quandl code.
 ```
-http://shinigami.ijs.si:8181/api/indicator/<indicator>/<code> [GET]
+[GET] http://shinigami.ijs.si:8181/api/indicator/<indicator>/<code>
 ```
 * example:
 `http://shinigami.ijs.si:8181/api/indicator/PRAGUESE/PX`
