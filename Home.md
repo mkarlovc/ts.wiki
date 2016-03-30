@@ -87,8 +87,9 @@ Get ARIMA forward chaining prediction. Input indicator, p, d, q and duration par
 ## Nowcast
 Nowcast values using specified indicator time series and additional timeseries data data.
 Input parameters:
-* `indicator (json array)` - main timeseries that is being nowcasted
-* `er (json array of arrays)` - additional timeseries
+* `indicator (json array)` - main timeseries that is being nowcasted. E.g. `"[{count":1022.75,"date":"2015-02-28"},{"count":1033.66,"date":"2015-03-31"},{"count":1026.01,"date":"2015-04-30"}]`
+* `er (json array of arrays)` - additional timeseries. E.g. `[{"count"
+:957.86,"date":"2013-05-31"}...],[{"count":878.27,"date":"2013-06-30"},{"count":876.20,"date":"2013-07-30}]]"`
 * `model - model to be used for nowcasting. Poisible values are: "SVM", "RF" and "NB".
 * `d (int)` - perform nowcasting for last d timepoints. The parameter is optional, if it is not send or if it is equal to 0, the whole timeseries will be used for nowcasting.
 * `f (json object)` - features to be used from indicator (main) timeseries:
