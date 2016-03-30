@@ -87,13 +87,22 @@ Get ARIMA forward chaining prediction. Input indicator, p, d, q and duration par
 ## Nowcast
 Nowcast values using specified indicator time series and additional timeseries data data.
 Input parameters:
-* `indicator` - main timeseries that is being nowcasted
-* `er` - additional timeseries
+* `indicator (json array)` - main timeseries that is being nowcasted
+* `er (json array of arrays)` - additional timeseries
 * `model - model to be used for nowcasting. Poisible values are: "SVM", "RF" and "NB".
-* `d` - perform nowcasting for last d timepoints. The parameter is optional, if it is not send or if it is equal to 0, the whole timeseries will be used for nowcasting.
-* `f` - features to be used from indicator (main) timeseries:
- * a
- * b
+* `d (int)` - perform nowcasting for last d timepoints. The parameter is optional, if it is not send or if it is equal to 0, the whole timeseries will be used for nowcasting.
+* `f (json object)` - features to be used from indicator (main) timeseries:
+ * `win (int)` - size of the moving time window, or number of previous data points used as features 
+ * `min (true|false)` - minimum value in the sliding window
+ * `max (true|false)` - maximum value in the sliding window
+ * `avg (true|false)` - mean value in the sliding window (simple moving average)
+* `fs (json object)` - features to be used from the additional new/social media timeseries:
+ * `win (int)` - size of the moving time window, or number of previous data points used as features 
+ * `min (true|false)` - minimum value in the sliding window
+ * `max (true|false)` - maximum value in the sliding window
+ * `avg (true|false)` - mean value in the sliding window (simple moving average)
+* `rel_diff (int)` - number of differences between last and values before last. E.g. for rel_diff = 2, we get two features: f1 = (t-1) - (t-2); and f2 = (t-1) - (t-3). This value should be less than `win`.
+* `consec_diff (int)` - number of consecutive differences between previous values. E.g. for consec_diff = 2, we get two features: f1 = (t-1) - (t-2); and f2 = (t-2) - (t-3). This value should be less than `win`.
 {"er": list of date-count pairs list, "indicator": list of count-date pairs, "model":RF or SVM, "d":window_size}.
 ```
 [POST] http://shinigami.ijs.si:8181/api/nc
