@@ -85,7 +85,16 @@ Get ARIMA forward chaining prediction. Input indicator, p, d, q and duration par
 : 968.53840278333359, "date": "2016-01-31"}]}
 ```
 ## Nowcast
-Predict values using additional data. {"er": list of date-count pairs list, "indicator": list of count-date pairs, "model":RF or SVM, "d":window_size}.
+Nowcast values using specified indicator time series and additional timeseries data data.
+Input parameters:
+* `indicator` - main timeseries that is being nowcasted
+* `er` - additional timeseries
+* `model - model to be used for nowcasting. Poisible values are: "SVM", "RF" and "NB".
+* `d` - perform nowcasting for last d timepoints. The parameter is optional, if it is not send or if it is equal to 0, the whole timeseries will be used for nowcasting.
+* `f` - features to be used from indicator (main) timeseries:
+ * a
+ * b
+{"er": list of date-count pairs list, "indicator": list of count-date pairs, "model":RF or SVM, "d":window_size}.
 ```
 [POST] http://shinigami.ijs.si:8181/api/nc
 ```
